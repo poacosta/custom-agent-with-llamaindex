@@ -29,6 +29,7 @@ Please return the evaluation of the response in the following JSON format.
 """
 
 MODEL = "gpt-4o"
+MAX_QUERY_ATTEMPTS = 3
 
 CITIES = ["La Habana", "Monterrey", "Málaga"]
 
@@ -141,10 +142,12 @@ class CityQuerySystem:
         new_input = state.get("new_input", task.input)
         response = router_query_engine.query(new_input)
 
-        state["current_reasoning"].extend([("user", new_input), ("assistant", str(response))])
+        # FnAgentWorker shallow-copies its initial state for each question.
+        history = state.setdefault("current_reasoning", [])
+        history.extend([("user", new_input), ("assistant", str(response))])
 
         # Create a chat prompt template and LLM program for response evaluation
-        chat_prompt_tmpl = self.get_chat_prompt_template(prompt_str, state["current_reasoning"])
+        chat_prompt_tmpl = self.get_chat_prompt_template(prompt_str, history)
         llm_program = FunctionCallingProgram.from_defaults(
             output_cls=ResponseEval,
             prompt=chat_prompt_tmpl,
@@ -153,16 +156,24 @@ class CityQuerySystem:
 
         # Evaluate the response and determine if a retry is necessary
         response_eval = llm_program(query_str=new_input, response_str=str(response))
-        is_done = not response_eval.has_error
-        state["new_input"] = response_eval.new_question
-
         if verbose:
             print(f"> Question: {new_input}")
             print(f"> Response: {response}")
             print(f"> Response eval: {response_eval.model_dump()}")
 
-        state["__output__"] = str(response)
-        return state, is_done
+        if not response_eval.has_error:
+            state["__output__"] = str(response)
+            return state, True
+
+        questions = [text.strip() for role, text in history if role == "user"]
+        next_question = response_eval.new_question.strip()
+        if len(questions) >= MAX_QUERY_ATTEMPTS or not next_question or next_question in questions:
+            state["__output__"] = "Unable to verify an answer. Please rephrase your question."
+            return state, True
+
+        state["new_input"] = next_question
+        state["__output__"] = ""
+        return state, False
 
     def create_agent(self):
         """Create an agent worker for handling city queries."""
@@ -172,7 +183,6 @@ class CityQuerySystem:
                 "prompt_str": DEFAULT_PROMPT_STR,
                 "llm": self.llm,
                 "router_query_engine": self.router_query_engine,
-                "current_reasoning": [],
                 "verbose": True,
             },
         ).as_agent()

@@ -19,7 +19,8 @@ It's like having a smart assistant that can:
 
 - Navigate both structured city data and Wikipedia knowledge
 - Self-evaluate its responses for accuracy
-- Automatically retry queries with improved prompting when needed
+- Try up to three queries per question, stopping earlier if the evaluator accepts an answer
+  or suggests an empty or repeated question. If verification fails, the agent asks you to rephrase.
 - Handle natural language questions about cities with grace
 
 ## 🧠 Understanding the Agent's Behavior
