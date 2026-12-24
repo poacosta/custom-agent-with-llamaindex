@@ -1,13 +1,19 @@
 # Custom Agent with LlamaIndex
 
-A sophisticated AI agent system built with LlamaIndex that combines structured data querying, Wikipedia knowledge
-extraction, and intelligent response evaluation. Perfect for developers looking to explore the intersection of SQL
-databases, vector stores, and LLM-powered agents.
+> [!IMPORTANT]
+> **Historical context · [First commit, September 16, 2024](https://github.com/poacosta/custom-agent-with-llamaindex/commit/3a714302d065973364c290ea6957311ff0d7041d)**
+>
+> I built this experiment to see whether GPT-4o could spot a poor answer, rewrite the question and try again.
+> OpenAI had [introduced o1-preview](https://openai.com/index/introducing-openai-o1-preview/) four days earlier,
+> but its API didn’t yet support the function calls I used to evaluate answers. At the time, it made sense
+> to implement that loop in LlamaIndex.
+>
+> As reasoning models matured, I stopped seeing a need for a separate model call to critique every answer
+> in this example. Today I’d let a reasoning model decide when to try another query and check factual claims
+> against the source data. I’ve kept the original approach here for teaching and experimentation.
 
-> 📚 **Academic Project Notice**: This is an educational project designed for learning and experimentation with
-> LLM-powered agents. While it demonstrates interesting capabilities, it's not intended for production use. Think of it
-> as
-> a sophisticated playground for understanding agent architectures and LlamaIndex implementations.
+The agent answers questions about cities by querying a SQL table of population figures and searching
+Wikipedia articles. It’s an educational prototype and isn’t intended for production use.
 
 ## Publication
 
