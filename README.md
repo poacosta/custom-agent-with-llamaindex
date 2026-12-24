@@ -11,6 +11,10 @@ databases, vector stores, and LLM-powered agents.
 
 ## Publication
 
+> [!NOTE]
+> I first published the article below on Ready Tensor. The platform [announced its closure for December 30, 2026](https://www.readytensor.ai/shutdown/).
+> I’ve republished the article here so the text and cover image remain available after the shutdown.
+
 [Iterative Self-Refinement Agent with Hybrid Data Integration](docs/publications/llamaindex-self-refinement/README.md) (Ready Tensor, February 2025)
 
 ## 🎯 What's This All About?
