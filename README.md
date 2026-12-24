@@ -9,6 +9,14 @@ databases, vector stores, and LLM-powered agents.
 > as
 > a sophisticated playground for understanding agent architectures and LlamaIndex implementations.
 
+## Publication
+
+> [!NOTE]
+> I first published the article below on Ready Tensor. The platform [announced its closure for December 30, 2026](https://www.readytensor.ai/shutdown/).
+> I’ve republished the article here so the text and cover image remain available after the shutdown.
+
+[Iterative Self-Refinement Agent with Hybrid Data Integration](docs/publications/llamaindex-self-refinement/README.md) (Ready Tensor, February 2025)
+
 ## 🎯 What's This All About?
 
 Using predefined data of some cities (in the constants section of the code), the agent could be queried about these
